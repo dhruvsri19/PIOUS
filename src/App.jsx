@@ -12,7 +12,7 @@ import pankajSrivastavaImg from './assets/pankaj-srivastava.png'
 import miningProfilePdf from './assets/pious-mining-company-profile.pdf'
 import './App.css'
 
-const brochureFilename = 'PIOUS Profile for Mining Companies ver 2.0.pdf'
+const brochureFilename = 'PIOUS Brochure.pdf'
 
 /* ─── Scroll reveal hook ─── */
 function useReveal() {
@@ -603,26 +603,6 @@ function Partners() {
   )
 }
 
-function Brochure() {
-  return (
-    <section className="brochure section section--border-top" id="brochure" aria-labelledby="brochure-title">
-      <div className="container">
-        <div className="brochure__panel">
-          <div className="brochure__content">
-            <span className="label">Company brochure</span>
-            <h2 id="brochure-title">PIOUS profile for mining companies</h2>
-            <p>Explore our advisory services, mineral processing capabilities and technology partners in the full company profile.</p>
-            <a className="btn btn--primary brochure__download" href={miningProfilePdf} download={brochureFilename}>
-              Download brochure <span>PDF · 4.4 MB</span>
-            </a>
-          </div>
-          <img src={aerialImg} alt="" loading="lazy" />
-        </div>
-      </div>
-    </section>
-  )
-}
-
 /* ─────────────────────────────────────────────
    LEADERSHIP
    ───────────────────────────────────────────── */
@@ -980,7 +960,6 @@ function Footer() {
               <h6>Resources</h6>
               <button onClick={() => scrollTo('plant-performance')}>Services</button>
               <button onClick={() => scrollTo('insights')}>Insights</button>
-              <button onClick={() => scrollTo('brochure')}>Company Brochure</button>
               <button onClick={() => scrollTo('about')}>About</button>
             </div>
             <div className="footer__nav-col footer__contact">
@@ -1017,7 +996,6 @@ export default function App({ heroImage, HeroTitle }) {
       <Solutions />
       <Products />
       <Partners />
-      <Brochure />
       <Industries />
       <PlantPerformance />
       <ValueFramework />
