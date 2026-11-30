@@ -10,6 +10,10 @@ import cmPurohitImg from './assets/cm-purohit.png'
 import sudhirSrivastavaImg from './assets/sudhir-srivastava.png'
 import pankajSrivastavaImg from './assets/pankaj-srivastava.png'
 import miningProfilePdf from './assets/pious-mining-company-profile.pdf'
+import derrickLogo from './assets/partner-derrick.png'
+import sopatLogo from './assets/partner-sopat.png'
+import symxLogo from './assets/partner-symx.png'
+import mechprotechLogo from './assets/partner-mechprotech.png'
 import './App.css'
 
 const brochureFilename = 'PIOUS Brochure.pdf'
@@ -509,6 +513,7 @@ const technologyPartners = [
   {
     id: 'derrick',
     name: 'Derrick Corporation',
+    logo: derrickLogo,
     tag: 'Fine particle separation · Screening · Dewatering',
     description: 'Founded in 1951, Derrick brings more than seven decades of fine-screening experience to mining operations worldwide. It engineers separation technology for demanding mineral processing applications.',
     capabilities: [
@@ -522,6 +527,7 @@ const technologyPartners = [
   {
     id: 'sopat',
     name: 'SOPAT',
+    logo: sopatLogo,
     tag: 'Photo-optical measurement · Image analysis · Process control',
     description: 'SOPAT converts live process images into quantitative information on particle size, shape and multiphase systems.',
     capabilities: [
@@ -535,6 +541,7 @@ const technologyPartners = [
   {
     id: 'symx',
     name: 'SYMX.AI',
+    logo: symxLogo,
     tag: 'AI · Industrial IoT · Fleet and asset intelligence',
     description: 'SYMX.AI turns machine data into real-time operational insight to help mines improve fleet productivity, asset utilisation, equipment availability and fuel efficiency.',
     capabilities: [
@@ -548,6 +555,7 @@ const technologyPartners = [
   {
     id: 'mechprotech',
     name: 'MechProTech (MPT)',
+    logo: mechprotechLogo,
     tag: 'OEM · Engineering · Manufacturing · Mineral processing systems',
     description: 'A South African OEM that designs and supplies mineral processing equipment and engineered systems for mining and minerals operations.',
     capabilities: [
@@ -578,7 +586,12 @@ function Partners() {
           {technologyPartners.map((partner) => (
             <article className="partners__card" key={partner.id} id={`partner-${partner.id}`}>
               <header>
-                <h3>{partner.name}</h3>
+                <div className="partners__identity">
+                  <div className="partners__logo">
+                    <img src={partner.logo} alt="" loading="lazy" />
+                  </div>
+                  <h3>{partner.name}</h3>
+                </div>
                 <p className="partners__tag">{partner.tag}</p>
                 <p>{partner.description}</p>
               </header>

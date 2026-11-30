@@ -861,9 +861,30 @@
   border-color: var(--color-orange);
 }
 
+.partners__identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  margin-bottom: var(--space-4);
+}
+
+.partners__logo {
+  flex: 0 0 clamp(66px, 9vw, 128px);
+  height: 48px;
+}
+
+.partners__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
 .partners__card h3 {
   font-size: clamp(1.65rem, 3vw, 2.4rem);
-  margin-bottom: var(--space-2);
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .partners__card p {

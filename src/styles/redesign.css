@@ -194,6 +194,11 @@ body:has(.design-preview) {
 .design-preview .leadership__grid > :nth-child(2) { --portrait-center: 53%; }
 .design-preview .leadership__grid > :nth-child(3) { --portrait-center: 52%; }
 .design-preview .footer { background: var(--ink); }
+.design-preview .partners__logo img { filter: brightness(0) invert(.9); }
+.design-preview #partner-symx .partners__logo img {
+  filter: grayscale(1) invert(1) contrast(1.65);
+  mix-blend-mode: screen;
+}
 .design-preview .brochure__download { background: var(--orange); color: var(--ink); }
 .design-preview .brochure__download:hover { background: #ffae86; }
 .design-preview .footer__nav-col :is(button, p),
