@@ -1358,6 +1358,21 @@
   line-height: 1.6;
 }
 
+.footer__contact-links {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  color: #bbc5bd;
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.footer__contact-links a:hover,
+.footer__contact-links a:focus-visible {
+  color: var(--color-orange);
+  text-decoration: underline;
+}
+
 .footer__bottom {
   border-top: 1px solid rgba(255,255,255,0.06);
   padding-top: var(--space-6);
@@ -1376,5 +1391,9 @@
 
   .footer__nav {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer__contact {
+    grid-column: 1 / -1;
   }
 }

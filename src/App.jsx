@@ -91,13 +91,13 @@ function Navigation() {
 /* ─────────────────────────────────────────────
    HERO
    ───────────────────────────────────────────── */
-function Hero() {
+function Hero({ image = heroBackgroundImg, Title }) {
   const [audience, setAudience] = useState('plant')
 
   return (
     <section className="hero" id="hero">
       <div className="hero__bg">
-        <img src={heroBackgroundImg} alt="Mineral processing plant operations" loading="eager" />
+        <img src={image} alt="Mineral processing plant operations" loading="eager" />
         <div className="hero__overlay" />
       </div>
       <div className="hero__content container">
@@ -115,10 +115,10 @@ function Hero() {
             I Run an OEM Business
           </button>
         </div>
-        <h1>
-          Mineral Processing<br />
-          Operations Advisory
-        </h1>
+        {Title ? <Title audience={audience} /> : <h1>
+          Mineral Processing<br />{' '}
+          <span className="hero__title-accent">Operations Advisory</span>
+        </h1>}
         <p className="hero__sub">
           {audience === 'plant'
             ? 'Independent, hands-on advisory for mineral processing operations. We improve recovery, throughput, cost and sustainability — with measurable results, not just reports.'
@@ -672,6 +672,14 @@ function CaseStudies() {
 /* ─────────────────────────────────────────────
    CONTACT / GET IN TOUCH
    ───────────────────────────────────────────── */
+const contactEmails = ['cm.purohit@piousts.com', 'Pankaj.Srivastava@piousts.com']
+const contactPhones = [
+  { number: '+919811043106', label: '+91 98110 43106' },
+  { number: '+919811637188', label: '+91 9811637188' },
+]
+const officeStreet = 'N 243, New Town Heights, Sector 90,'
+const officeCity = 'Gurgaon – 122505, Haryana'
+
 function Contact() {
   const [formData, setFormData] = useState(initialContactFormData)
   const [submissionState, setSubmissionState] = useState('idle')
@@ -731,9 +739,9 @@ function Contact() {
                   <div>
                     <span className="label">Email</span>
                     <div className="contact__links">
-                      <a href="mailto:cm.purohit@piousts.com" className="contact__link">cm.purohit@piousts.com</a>
-                      <a href="mailto:Pankaj.Srivastava@piousts.com" className="contact__link">Pankaj.Srivastava@piousts.com</a>
-                      <a href="mailto:sudhir.srivastava@piousts.com" className="contact__link">sudhir.srivastava@piousts.com</a>
+                      {contactEmails.map((email) => (
+                        <a key={email} href={`mailto:${email}`} className="contact__link">{email}</a>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -747,8 +755,9 @@ function Contact() {
                   <div>
                     <span className="label">Phone</span>
                     <div className="contact__links">
-                      <a href="tel:+919811043106" className="contact__link">+91 98110 43106</a>
-                      <a href="tel:+919811637188" className="contact__link">+91 9811637188</a>
+                      {contactPhones.map(({ number, label }) => (
+                        <a key={number} href={`tel:${number}`} className="contact__link">{label}</a>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -763,8 +772,8 @@ function Contact() {
                   <div>
                     <span className="label">Registered Office</span>
                     <p className="contact__address">
-                      N 243, New Town Heights, Sector 90,<br />
-                      Gurgaon – 122505, Haryana
+                      {officeStreet}<br />
+                      {officeCity}
                     </p>
                   </div>
                 </div>
@@ -886,9 +895,17 @@ function Footer() {
               <button onClick={() => scrollTo('insights')}>Insights</button>
               <button onClick={() => scrollTo('about')}>About</button>
             </div>
-            <div className="footer__nav-col">
+            <div className="footer__nav-col footer__contact">
               <h6>Contact</h6>
-              <p>Gurugram, Haryana<br />India</p>
+              <p>{officeStreet}<br />{officeCity}, India</p>
+              <ul className="footer__contact-links">
+                {contactEmails.map((email) => (
+                  <li key={email}><a href={`mailto:${email}`}>{email}</a></li>
+                ))}
+                {contactPhones.map(({ number, label }) => (
+                  <li key={number}><a href={`tel:${number}`}>{label}</a></li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
@@ -903,11 +920,11 @@ function Footer() {
 /* ─────────────────────────────────────────────
    APP
    ───────────────────────────────────────────── */
-export default function App() {
+export default function App({ heroImage, HeroTitle }) {
   return (
     <>
       <Navigation />
-      <Hero />
+      <Hero image={heroImage} Title={HeroTitle} />
       <Positioning />
       <Solutions />
       <Products />
