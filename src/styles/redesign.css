@@ -194,10 +194,10 @@ body:has(.design-preview) {
 .design-preview .leadership__grid > :nth-child(2) { --portrait-center: 53%; }
 .design-preview .leadership__grid > :nth-child(3) { --portrait-center: 52%; }
 .design-preview .footer { background: var(--ink); }
-.design-preview .partners__logo img { filter: brightness(0) invert(.9); }
+.design-preview .partners__logo img { filter: drop-shadow(0 0 1px #bbc5bd99); }
 .design-preview #partner-symx .partners__logo img {
-  filter: grayscale(1) invert(1) contrast(1.65);
-  mix-blend-mode: screen;
+  /* SYMX has white pixels baked into the mark. Make those transparent without recoloring the ink. */
+  filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='knockout' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -1.2 -2.4 -0.4 0 3.95'/%3E%3CfeComposite in2='SourceAlpha' operator='in'/%3E%3C/filter%3E%3C/svg%3E#knockout") drop-shadow(0 0 1px #bbc5bd99);
 }
 .design-preview .brochure__download { background: var(--orange); color: var(--ink); }
 .design-preview .brochure__download:hover { background: #ffae86; }
