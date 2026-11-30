@@ -9,7 +9,10 @@ import conveyorImg from './assets/conveyor-screening.jpg'
 import cmPurohitImg from './assets/cm-purohit.png'
 import sudhirSrivastavaImg from './assets/sudhir-srivastava.png'
 import pankajSrivastavaImg from './assets/pankaj-srivastava.png'
+import miningProfilePdf from './assets/pious-mining-company-profile.pdf'
 import './App.css'
+
+const brochureFilename = 'PIOUS Profile for Mining Companies ver 2.0.pdf'
 
 /* ─── Scroll reveal hook ─── */
 function useReveal() {
@@ -70,6 +73,7 @@ function Navigation() {
         <div className={`nav__links ${mobileOpen ? 'nav__links--open' : ''}`}>
           <button onClick={() => scrollTo('solutions')}>Solutions</button>
           <button onClick={() => scrollTo('products')}>Products &amp; Technology</button>
+          <button onClick={() => scrollTo('partners')}>Partners</button>
           <button onClick={() => scrollTo('industries')}>Industries</button>
           <button onClick={() => scrollTo('plant-performance')}>Services</button>
           <button onClick={() => scrollTo('insights')}>Insights</button>
@@ -122,7 +126,7 @@ function Hero({ image = heroBackgroundImg, Title }) {
         <p className="hero__sub">
           {audience === 'plant'
             ? 'Independent, hands-on advisory for mineral processing operations. We improve recovery, throughput, cost and sustainability — with measurable results, not just reports.'
-            : 'Technology evaluation, market positioning and application engineering support for OEM equipment and systems in the Indian mineral processing industry.'
+            : 'Technology evaluation, market positioning and application engineering for OEMs serving India’s mineral processing and mining operations.'
           }
         </p>
         <div className="hero__actions">
@@ -132,6 +136,9 @@ function Hero({ image = heroBackgroundImg, Title }) {
           <button className="btn btn--outline-white btn--rounded" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
             Book a Discussion
           </button>
+          <a className="btn btn--outline-white btn--rounded hero__brochure" href={miningProfilePdf} download={brochureFilename}>
+            Download Company Brochure
+          </a>
         </div>
       </div>
     </section>
@@ -144,7 +151,7 @@ function Hero({ image = heroBackgroundImg, Title }) {
 function Positioning() {
   const principles = [
     { title: 'Independent Advice', text: 'Objective recommendations based on what creates the greatest value for the operation.' },
-    { title: 'Integrated Expertise', text: 'Connecting ore characteristics, technology, engineering, operations, maintenance and sustainability.' },
+    { title: 'Integrated Expertise', text: 'Connecting ore characteristics and plant engineering with screening, in-line measurement, fleet data, maintenance and sustainability.' },
     { title: 'Measurable Impact', text: 'Recommendations focused on recovery, throughput, resource efficiency, operating cost and profitability.' },
   ]
   return (
@@ -179,12 +186,12 @@ const solutionsData = [
   },
   {
     num: '02', title: 'Process & Technology',
-    items: ['Process audits', 'Technology selection', 'Flowsheet optimisation', 'Equipment & system upgrades', 'Debottlenecking'],
+    items: ['Process audits and flowsheet optimisation', 'Technology selection and in-line particle measurement', 'Equipment & system upgrades', 'Debottlenecking'],
     img: processImg,
   },
   {
     num: '03', title: 'Engineering Solutions',
-    items: ['Plant design review', 'Process engineering', 'Equipment & system selection', 'Plant expansion studies'],
+    items: ['Plant design review', 'Process engineering', 'Equipment & system selection for screening, dewatering and modular plant systems', 'Plant expansion studies'],
     img: conveyorImg,
   },
   {
@@ -194,7 +201,7 @@ const solutionsData = [
   },
   {
     num: '05', title: 'Maintenance & Reliability',
-    items: ['Maintenance strategy', 'Plant uptime improvement', 'Asset management', 'Spares & wear parts management'],
+    items: ['Maintenance strategy', 'Plant uptime improvement', 'Fleet intelligence and asset management', 'Spares & wear parts management'],
     img: aerialImg,
   },
   {
@@ -249,10 +256,10 @@ function Solutions() {
    ───────────────────────────────────────────── */
 function Products() {
   const products = [
-    { title: 'Technology Selection', desc: 'Equipment evaluation and selection based on plant performance requirements and ore characteristics.', img: processImg },
-    { title: 'Process Technology', desc: 'Process audits, flowsheet optimisation and technology evaluation for improved recovery and throughput.', img: flotationImg },
-    { title: 'Equipment & Systems', desc: 'Equipment and system upgrades, integration and debottlenecking for existing and new plants.', img: conveyorImg },
-    { title: 'Specialist Technologies', desc: 'Partner and OEM technologies for inline analysis, modular processing and specialist applications.', img: controlImg },
+    { title: 'Fine Screening & Dewatering', desc: 'Evaluate wet and dry separation technologies for precise sizing, fines recovery, grinding circuits and concentrate dewatering.', img: processImg, partner: 'Derrick Corporation', partnerId: 'derrick' },
+    { title: 'In-line Measurement & Process Control', desc: 'Use continuous particle-size data to support grind control and faster response across milling, classification and flotation.', img: flotationImg, partner: 'SOPAT', partnerId: 'sopat' },
+    { title: 'Fleet & Asset Intelligence', desc: 'Use machine data to monitor availability, fuel use, inspections and tyre health, and identify emerging maintenance issues.', img: controlImg, partner: 'SYMX.AI', partnerId: 'symx' },
+    { title: 'Modular Mineral Processing Systems', desc: 'Assess OEM equipment for comminution, sizing, thickening, reagent preparation and materials handling, including modular pilot plants.', img: conveyorImg, partner: 'MechProTech', partnerId: 'mechprotech' },
   ]
 
   return (
@@ -261,8 +268,8 @@ function Products() {
         <Reveal>
           <div className="section-header">
             <span className="label">Products &amp; Technology</span>
-            <h2>Technology that improves plant performance</h2>
-            <p>Practical technology solutions selected and evaluated for real operating conditions — not laboratory conditions.</p>
+            <h2>Technology for the plant and the mine</h2>
+            <p>We evaluate equipment and digital systems against ore characteristics, process goals and operating conditions. Explore each capability and the technology partner behind it.</p>
           </div>
         </Reveal>
         <div className="products__grid">
@@ -275,6 +282,7 @@ function Products() {
                 <div className="products__card-content">
                   <h4>{p.title}</h4>
                   <p>{p.desc}</p>
+                  <a className="products__partner" href={`#partner-${p.partnerId}`}>{p.partner} profile</a>
                 </div>
               </div>
             </Reveal>
@@ -497,39 +505,118 @@ function WhyPious() {
 /* ─────────────────────────────────────────────
    TECHNOLOGY PARTNERS
    ───────────────────────────────────────────── */
+const technologyPartners = [
+  {
+    id: 'derrick',
+    name: 'Derrick Corporation',
+    tag: 'Fine particle separation · Screening · Dewatering',
+    description: 'Founded in 1951, Derrick brings more than seven decades of fine-screening experience to mining operations worldwide. It engineers separation technology for demanding mineral processing applications.',
+    capabilities: [
+      ['Fine screening', 'Wet and dry fine-particle separation, including Stack Sizer® and SuperStack® multi-deck technology for precise sizing and high-capacity duties.'],
+      ['Mineral processing applications', 'Grinding-circuit optimisation, iron ore sizing, fines recovery and gold CIL/CIP circuits, including dewatering and interstage screens.'],
+    ],
+    value: ['Value to the plant', 'Improve recovery and concentrate quality, increase capacity, control grind size and reduce waste, footprint and operating costs.'],
+    website: 'https://derrick.com/',
+    domain: 'derrick.com',
+  },
+  {
+    id: 'sopat',
+    name: 'SOPAT',
+    tag: 'Photo-optical measurement · Image analysis · Process control',
+    description: 'SOPAT converts live process images into quantitative information on particle size, shape and multiphase systems.',
+    capabilities: [
+      ['MiningScope', 'A rugged in-line probe for abrasive mining slurries. It measures particle sizes from 1–1,200 μm and installs directly into operating process streams.'],
+      ['Where it works', 'Monitor streams downstream of ball mills, SAG mills, hydrocyclones and flotation cells. The probe can distinguish mineral particles from flotation bubbles.'],
+    ],
+    value: ['Operational value', 'Continuous, automated measurement supports tighter grinding control and faster response without routine sampling or dilution. Avoiding over-milling can help improve recovery and reduce slime losses.'],
+    website: 'https://sopat.de/',
+    domain: 'sopat.de',
+  },
+  {
+    id: 'symx',
+    name: 'SYMX.AI',
+    tag: 'AI · Industrial IoT · Fleet and asset intelligence',
+    description: 'SYMX.AI turns machine data into real-time operational insight to help mines improve fleet productivity, asset utilisation, equipment availability and fuel efficiency.',
+    capabilities: [
+      ['X.Machines', 'Captures and analyses machine data for predictive maintenance, fuel optimisation and actionable alerts that help reduce unplanned downtime.'],
+      ['Digital product suite', 'X.Inspect digitises equipment inspections. X.Tires monitors tyre health. X.Parts analyses maintenance logs. X.Connect enables mine connectivity across OEMs.'],
+    ],
+    value: ['Value to the mine', 'Connecting mobile-asset data helps teams spot emerging equipment issues, make safer decisions and use existing fleets more effectively. It can help reduce fuel and other resource consumption, improve productivity and lower overall haulage costs.'],
+    website: 'https://symx.ai/',
+    domain: 'symx.ai',
+  },
+  {
+    id: 'mechprotech',
+    name: 'MechProTech (MPT)',
+    tag: 'OEM · Engineering · Manufacturing · Mineral processing systems',
+    description: 'A South African OEM that designs and supplies mineral processing equipment and engineered systems for mining and minerals operations.',
+    capabilities: [
+      ['Comminution and sizing', 'Modular ore scrubbers and grinding mills, alongside rotating barrel screens and vibrating screens for sizing and classification.'],
+      ['Hydrometallurgy and handling', 'High-rate thickeners, reagent plants, heavy-duty feeders and materials-handling systems, plus pre-designed modular pilot plants.'],
+    ],
+    value: ['Engineering and manufacture', 'MPT handles design, fabrication, machining, assembly and testing in-house. It emphasises modular, maintenance-friendly equipment and highlights its ISO 9001-certified quality system.'],
+    website: 'https://mechprotech.co.za/',
+    domain: 'mechprotech.co.za',
+  },
+]
+
 function Partners() {
-  const partners = [
-    {
-      name: 'SOPAT',
-      desc: 'Inline particle-size analysis technology for real-time process monitoring and optimisation in grinding and flotation circuits.',
-      tag: 'Process Analytics'
-    },
-    {
-      name: 'MechProTech',
-      desc: 'Mining and mineral-processing equipment and systems — comminution, classification, materials handling and modular plant solutions.',
-      tag: 'Equipment & Systems'
-    },
-  ]
   return (
     <section className="partners section section--border-top" id="partners">
       <div className="container">
         <Reveal>
           <div className="section-header">
             <span className="label">Technology &amp; Industry Partnerships</span>
-            <h2>Technology partnerships that strengthen the value chain</h2>
-            <p>We work with specialist technology providers to bring proven, practical solutions to mineral processing operations.</p>
+            <h2>Our technology partners</h2>
+            <p>Four specialists spanning fine screening, in-line process measurement, fleet intelligence and modular mineral processing systems.</p>
           </div>
         </Reveal>
+        <nav className="partners__index" aria-label="Technology partners">
+          {technologyPartners.map(({ id, name }) => <a key={id} href={`#partner-${id}`}>{name}</a>)}
+        </nav>
         <div className="partners__grid">
-          {partners.map((p, i) => (
-            <Reveal key={i} delay={i + 1}>
-              <div className="partners__card">
-                <span className="label label--muted">{p.tag}</span>
-                <h3>{p.name}</h3>
-                <p>{p.desc}</p>
+          {technologyPartners.map((partner) => (
+            <article className="partners__card" key={partner.id} id={`partner-${partner.id}`}>
+              <header>
+                <h3>{partner.name}</h3>
+                <p className="partners__tag">{partner.tag}</p>
+                <p>{partner.description}</p>
+              </header>
+              <div className="partners__capabilities">
+                {partner.capabilities.map(([heading, description]) => (
+                  <div key={heading}>
+                    <h4>{heading}</h4>
+                    <p>{description}</p>
+                  </div>
+                ))}
               </div>
-            </Reveal>
+              <div className="partners__value">
+                <h4>{partner.value[0]}</h4>
+                <p>{partner.value[1]}</p>
+              </div>
+              <a className="partners__source" href={partner.website} target="_blank" rel="noopener noreferrer" aria-label={`${partner.name} website (opens in a new tab)`}>{partner.domain}</a>
+            </article>
           ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Brochure() {
+  return (
+    <section className="brochure section section--border-top" id="brochure" aria-labelledby="brochure-title">
+      <div className="container">
+        <div className="brochure__panel">
+          <div className="brochure__content">
+            <span className="label">Company brochure</span>
+            <h2 id="brochure-title">PIOUS profile for mining companies</h2>
+            <p>Explore our advisory services, mineral processing capabilities and technology partners in the full company profile.</p>
+            <a className="btn btn--primary brochure__download" href={miningProfilePdf} download={brochureFilename}>
+              Download brochure <span>PDF · 4.4 MB</span>
+            </a>
+          </div>
+          <img src={aerialImg} alt="" loading="lazy" />
         </div>
       </div>
     </section>
@@ -893,6 +980,7 @@ function Footer() {
               <h6>Resources</h6>
               <button onClick={() => scrollTo('plant-performance')}>Services</button>
               <button onClick={() => scrollTo('insights')}>Insights</button>
+              <button onClick={() => scrollTo('brochure')}>Company Brochure</button>
               <button onClick={() => scrollTo('about')}>About</button>
             </div>
             <div className="footer__nav-col footer__contact">
@@ -928,12 +1016,13 @@ export default function App({ heroImage, HeroTitle }) {
       <Positioning />
       <Solutions />
       <Products />
+      <Partners />
+      <Brochure />
       <Industries />
       <PlantPerformance />
       <ValueFramework />
       <HowWeWork />
       <WhyPious />
-      <Partners />
       <Leadership />
       <Insights />
       <CaseStudies />
