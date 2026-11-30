@@ -69,6 +69,7 @@ body:has(.design-preview) {
 }
 .design-preview .hero__content {
   grid-area: 1 / 1;
+  container-type: inline-size;
   align-self: center;
   width: 100%;
   max-width: 760px;
@@ -76,11 +77,11 @@ body:has(.design-preview) {
   padding: clamp(62px, 8vw, 120px) clamp(24px, 4vw, 72px);
 }
 .design-preview .hero__content h1 {
-  font-size: clamp(2.7rem, 5.05vw, 5.9rem);
+  font-size: min(10.4cqi, 5.9rem);
   font-weight: 600;
   letter-spacing: -.065em;
   line-height: .98;
-  text-wrap: balance;
+  white-space: nowrap;
   margin-bottom: 24px;
 }
 .design-preview .hero__content h1 br { display: none; }
@@ -223,7 +224,6 @@ body:has(.design-preview) {
 @media (max-width: 700px) {
   .design-preview .hero { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
   .design-preview .hero__content { padding: 46px 20px 36px; }
-  .design-preview .hero__content h1 { font-size: clamp(2.65rem, 9.6vw, 4.25rem); }
   .design-preview .hero__bg { grid-area: 2 / 1; min-height: 0; aspect-ratio: 1.55; margin: 0 16px; }
   .design-preview .contact__form-wrap { min-width: 0; }
 }
